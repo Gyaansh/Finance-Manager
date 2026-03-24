@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  
+  --color-tertiary: var(--tertiary);
+  --color-error: var(--error);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-outline-variant: var(--outline-variant);
+
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --surface: #f8fafc;
+    --surface-lowest: #ffffff;
+    --surface-low: #f1f5f9;
+    --surface-container-lowest: #ffffff;
+    --surface-container: #e2e8f0;
+    --surface-container-highest: #f1f5f9;
+    --surface-high: #cbd5e1;
+    --surface-highest: #94a3b8;
+
+    --primary: #2563eb;
+    --primary-container: #3b82f6;
+    --on-primary-container: #ffffff;
+    
+    --tertiary: #10b981;
+    --error: #ef4444;
+
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --outline-variant: rgba(0, 0, 0, 0.15);
+  }
+
+  .dark {
+    --surface: #031427;
+    --surface-lowest: #010a14;
+    --surface-low: #0a1c31;
+    --surface-container-lowest: #010a14;
+    --surface-container: #12253d;
+    --surface-container-highest: #1a2f4a;
+    --surface-high: #1a2f4a;
+    --surface-highest: #233a58;
+
+    --primary: #adc6ff;
+    --primary-container: #4d8eff;
+    --on-primary-container: #002058;
+    
+    --tertiary: #34d399;
+    --error: #f87171;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --outline-variant: rgba(255, 255, 255, 0.15);
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text-main);
+    font-family: var(--font-body);
+  }
+}
+
+.glass-panel {
+  background: var(--surface-low);
+  backdrop-filter: blur(20px);
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary-container);
+}
+
+.ghost-border {
+  border: 1px solid var(--outline-variant);
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 0.75s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-high);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-highest);
+}
